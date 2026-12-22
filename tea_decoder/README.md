@@ -3,7 +3,14 @@
 FPGA kartından DXI ile okunan 32 bit hex değerleri saniye, °C ve V olarak gösteren masaüstü uygulaması.
 Karta bağlanmaz, yalnızca elle girilen değerleri yorumlar.
 
-## Çalıştırma
+## Hazır .exe dosyasını indirme (Windows)
+
+[DXI_Cozucu.exe dosyasını indirin](https://github.com/muhammedalisirdari/TEA_decoder/releases/latest/download/DXI_Cozucu.exe)
+ve çift tıklayın. Kurulum ya da Python gerekmez. Dosya imzasız olduğu için Windows ilk açılışta uyarı gösterebilir.
+
+`main` dalında kod her değiştiğinde GitHub Actions testleri çalıştırır, yeni `.exe` üretir ve yayınlar.
+
+## Python ile çalıştırma
 
 Python 3.10 ya da üstü yeterlidir, ek paket gerekmez. Komutları bu klasörde (`tea_decoder/`) çalıştırın.
 
@@ -21,7 +28,7 @@ python -m pip install pytest
 python -m pytest
 ```
 
-## Tek dosyalık .exe üretme (Windows)
+## .exe dosyasını elle üretme (Windows)
 
 ```bash
 python -m pip install pyinstaller
@@ -66,3 +73,4 @@ Hatalar `err` ve `err_code` bitlerinden tanınır, `init_done` ve `busy` bitleri
 - `decoders.py`: adresler, sabitler, eşikler ve bütün hesaplar
 - `app.py`: Tkinter arayüzü
 - `tests/test_decoders.py`: hesap testleri
+- `tests/test_app.py`: arayüz testleri (ekran yoksa atlanır)
