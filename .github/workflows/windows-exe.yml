@@ -57,11 +57,15 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: DXI_Cozucu
+      # Tarayıcılar imzasız .exe indirmesini "tehlikeli dosya" diye engeller;
+      # .zip sürümü bu engele takılmaz, kullanıcı içinden .exe'yi çıkarır.
+      - name: zip paketle
+        run: zip -j DXI_Cozucu.zip DXI_Cozucu.exe
       - name: Sürümü yayınla
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "v1.${{ github.run_number }}" DXI_Cozucu.exe
+          gh release create "v1.${{ github.run_number }}" DXI_Cozucu.exe DXI_Cozucu.zip
           --repo "${{ github.repository }}" --target "${{ github.sha }}" --latest
           --title "DXI Çözücü v1.${{ github.run_number }}"
-          --notes "DXI_Cozucu.exe dosyasını indirip çift tıklayın. Kurulum ya da Python gerekmez."
+          --notes "Tarayıcı .exe'yi engellerse DXI_Cozucu.zip dosyasını indirip içinden çıkarın. Kurulum ya da Python gerekmez."

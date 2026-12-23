@@ -8,6 +8,10 @@ Karta bağlanmaz, yalnızca elle girilen değerleri yorumlar.
 [DXI_Cozucu.exe dosyasını indirin](https://github.com/muhammedalisirdari/TEA_decoder/releases/latest/download/DXI_Cozucu.exe)
 ve çift tıklayın. Kurulum ya da Python gerekmez. Dosya imzasız olduğu için Windows ilk açılışta uyarı gösterebilir.
 
+Tarayıcı `.exe` indirmesini "tehlikeli dosya" diye engellerse
+[DXI_Cozucu.zip dosyasını indirin](https://github.com/muhammedalisirdari/TEA_decoder/releases/latest/download/DXI_Cozucu.zip),
+sağ tıklayıp **Tümünü ayıkla** deyin ve çıkan `DXI_Cozucu.exe`'ye çift tıklayın.
+
 `main` dalında kod her değiştiğinde GitHub Actions testleri çalıştırır, yeni `.exe` üretir ve yayınlar.
 
 ## Python ile çalıştırma
